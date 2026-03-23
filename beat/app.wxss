@@ -1,0 +1,62 @@
+/**app.wxss**/
+page{
+  background-color: #234;
+}
+.container {
+  height: 100vh;
+  width:100vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content:flex-start;
+  padding: 0;
+  box-sizing: border-box;
+  background: #234;
+} 
+.textright{
+  text-align: right;
+  min-height: 26px;
+  border:1px #999 solid;
+  border-radius: 6px;
+  padding:6px 10px;
+  font-size: 20px;
+  font-weight: 600;
+  margin:6px 0;
+  color: #333;
+}
+.fontbold{
+  font-weight: bold;
+}
+.textP{
+  padding-left: 1em;
+}
+.dot{
+  padding-left:1em;
+  position: relative;
+}
+.dot::before{
+  content:"●";
+  position: absolute;
+  left:-1em;
+  color:rgba(92, 179, 238, 1) !important ;
+  padding-left:1em;
+}
+.toastbox{
+  width:50vw;
+  height:10vw;
+  background-color: rgba(0,0,0,0.7);
+  color:#fff;
+  font-size: 24px;
+  padding:3vw;
+  text-align: center;
+  position: fixed;
+  top:20vh;
+  border-radius: 2vw;
+  z-index: 999;
+}
+.ICP{
+  position: absolute;
+  bottom:2vh;
+  font-size: 12px;
+  color:#9ab;
+}

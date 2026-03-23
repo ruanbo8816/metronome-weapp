@@ -1,0 +1,128 @@
+<!--index.wxml-->
+<view class="container">
+  <view class="seleboxtitle0">运动节拍器</view>
+  <view class="selebox" wx:if="{{showbox==1}}">
+    <view class="shuomin gird2c">
+      <view class="section">
+        <view class="weui-cells__title">时间选择(分)</view>
+        <picker bindchange="bindTimeChange" value="{{timeindex}}" range="{{timelist}}">
+          <view class="picker textright">
+            {{timelist[timeindex]}}
+          </view>
+        </picker>
+      </view>
+      <view class="section">
+        <view class="weui-cells__title">BPM (频次/分钟)</view>
+        <!-- <view class="weui-cells weui-cells_after-title">
+          <view class="weui-cell weui-cell_input">
+            <input class="weui-input" type="number" min="30" max="240" value="{{BPM}}" placeholder="输入BPM值" bindchange="BPMInput" class="textright" />
+          </view>
+        </view> -->
+        <picker bindchange="bindBPMChange" value="{{BPMindex}}" range="{{BPMlist}}">
+          <view class="picker textright">
+            {{BPMlist[BPMindex]}}
+          </view>
+        </picker>
+      </view>
+      <view class="section">
+        <view class="weui-cells__title">音效选择</view>
+        <picker bindchange="musicChange" value="{{musicindex}}" range="{{musictitle}}">
+          <view class="picker textright">
+            {{musictitle[musicindex]}}
+          </view>
+        </picker>
+      </view>
+      <view class="section">
+        <view class="weui-cells__title">节拍选择</view>
+        <picker bindchange="beatChange" value="{{beatindex}}" range="{{beatlist}}">
+          <view class="picker textright">
+            {{beatlist[beatindex]}}
+          </view>
+        </picker>
+      </view>
+      <view class="saveset" bindtap="saveset">【保存设置】</view>
+      <view class="saveset" bindtap="helpitem">　? 使用帮助</view>
+      <view class="starbtn" bindtap="daojs"></view>
+    </view>
+  </view>
+
+  <view class="toastbox" wx:if="{{showtoast == true}}">
+    <view class="toastitle">设置保存成功!</view>
+  </view>
+
+  <view class="videobox" wx:if="{{helpvideo == true}}">  
+    <ul class="helptitle">
+      <li class="fontbold dot">本软件和超慢跑运动是绝佳搭配 !</li>
+      <li class="fontbold dot">参数怎样设置合适？</li>     
+      <li class="textP"><text>1、时间选择： 超慢跑强度低、慢跑时可聊天、可追剧，可长时间运动，开始可以选择20分钟，随着身体逐渐适应加长到30分钟，40分钟甚至1小时。
+        2、BPM步频选择：如果在室内原地跑，最佳步频设置在180每分钟比较合适，如果在室外跑，需要降低步频，以150到170较为合适，跑动中也可以调节下部滑杆动态改变步频。
+        3、音效选择：选择自己喜欢的音效即可，如果不满意还可以在跑动中切换。
+        4、节拍选择：跑步以2/4拍为佳，如果用作其他如唱歌跳舞等场景可切换3拍或4拍。
+        5、设置暂存：设置好点击【保存设置】即可将设置参数保存在手机本地，下次打开会自动读取参数，只需要一键点击开始就可以开始运动。
+        6、运动过程中，可以通过点击运动图像两边的图像图标和音效图标来动态改变运动图像和音效。
+        </text></li>
+      <li class="fontbold dot">注意事项</li>
+      <li class="textP"><text>由于小程序对声音接口的限制，在息屏状态或转为后台下音效会被清除，因此请亮屏使用。为节省电量，可以调节底部屏幕亮度滑杆到0，降低亮度，节省电量。</text></li>
+        <li class="fontbold dot">本软件免费,欢迎大家点击右上角图标分享给好友使用,很高兴能帮到您!</li>
+    </ul>
+    <view class="selbutton" bindtap="helpitemoff">关闭</view>
+  </view>
+
+  <view class="selebox" wx:if="{{showbox==3}}" style="top:5vh">
+    <view class="shuomin">
+      <ul class="shuomintext">
+        <li wx:if="{{finish}}" style="font-size: 28px;color:#e11;">恭喜您完成任务！</li>
+        <li wx:if="{{!finish}}" style="color:#e11;font-size: 24px;">本次计时被中止！</li>
+        <li>选择【重新开始】，重新开始新的计时.</li>
+        <li>选择【退出】关闭程序.</li>
+      </ul>
+      <view class="selbutton" bindtap="step0">重新开始</view>
+      <view class="selbutton" bindtap="step5">退 出</view>
+    </view>
+  </view>
+
+  <view class="selebox" wx:if="{{showbox==2}}">
+    <view class="runico simg1" bindtap="runimgman"></view>
+    <view class="runico simg2" bindtap="runimgcat"></view>
+    <view class="runico simg3" bindtap="runimgboxing"></view>
+    <view class="runico simg4" bindtap="runimgwumen"></view>
+    <view class="runico simg5" bindtap="runimgwater"></view>
+    <view class="runico simg6" bindtap="runimgdog"></view>
+    <view class="musicico" bindtap="musicjump"></view>
+    <view class="overtime" id="countdown">{{overtime}}</view>
+    <view class="beatbox">
+      <view wx:if="{{runstart}}" class="run run1 {{runclass}}"></view>
+      <view wx:if="{{!runstart}}" class="run run2  {{runclass}}"></view>
+    </view>
+    <view class="runbg"></view>
+  </view>
+
+  <view class="starbox" wx:if="{{showbox==4}}">
+    <view class="djs">{{jishi}}</view>
+  </view>
+  <view class="ScreenLight" >
+    <view class="steppause">
+      <view class="selbutton" wx:if="{{showbox!==3}}" bindtap="stepstop">停止</view>
+      <view class="selbutton" wx:if="{{steppause==1}}" bindtap="stepcontinue">继续</view>
+      <view class="selbutton" wx:if="{{steppause!==1}}" bindtap="steppause">暂停</view>
+      <view class="selbutton" wx:if="{{steppause!==3}}" bindtap="openmask">防触摸</view>
+    </view>
+    <text class="ScreenLighttitle">BPM <text class="bmpnum">{{BPM}}</text> </text>
+    <view class="ScreenLightview">
+      <slider min="60" max="220" step='10' model:value="{{BPM}}" bindchange="changeScreenBPM" block-size="28" block-color="#abc" activeColor="#abc" backgroundColor="#456" />
+    </view>
+    <text class="ScreenLighttitle">屏幕亮度 <text class="bmpnum">{{ScreenLight}}</text></text>
+    <view class="ScreenLightview">
+      <slider model:value="{{ScreenLight}}" bindchange="changeScreenLight" block-size="28" block-color="#abc" activeColor="#abc" backgroundColor="#456" />
+    </view>
+  </view>
+  <view class="ICP">
+   ICP备案号: 闽ICP备2024060913号
+  </view>
+  <view class="Mask" wx:if="{{mask}}">
+      <view class="Maskmsg">
+    防误触摸遮罩开启，关闭请点击左右上角图标！
+    <view class="btn" bindtap="closemask">关闭遮罩</view>
+    </view>
+  </view>
+</view>

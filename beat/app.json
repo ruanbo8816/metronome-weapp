@@ -1,0 +1,14 @@
+{
+  "pages":[
+    "pages/index/index"
+  ],
+  "window":{
+    "backgroundTextStyle":"dark",
+    "navigationBarBackgroundColor": "#000000",
+    "navigationBarTitleText": "计时节拍",
+    "navigationBarTextStyle":"white",
+    "enableShareAppMessage":true
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}
